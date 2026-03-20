@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фестиваль "Знакомство с профессией" | ТСПК</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Цветовая схема фестиваля */
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --accent: #4a90e2;
+            --light: #f0f7ff;
+            --gradient: linear-gradient(135deg, #1e3c72, #2a5298);
+            --gradient-light: linear-gradient(135deg, #4a90e2, #6ab0f5);
+        }
+
+        /* Шапка */
+        .header {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            box-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .logo-text small {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Главный экран (Hero) */
+        .hero {
+    margin-top: 80px;
+    background: url('imges/картинка\ 1.jpg'); /* ваша картинка */
+    background-size: cover; /* картинка покрывает всю область */
+    background-position: center; /* центрируем */
+    background-repeat: no-repeat; /* не повторяем */
+    color: white;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Затемняющий слой поверх картинки, чтобы текст был читаемым */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0.3, 0.5, 0.7); /* темно-синий полупрозрачный слой */
+    z-index: 1;
+}
+
+/* Чтобы текст был поверх затемнения */
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+        
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('imges/картинка 1');
+            background-size: 100px 100px;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .hero-image {
+            text-align: center;
+        }
+
+        .hero-circle {
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px dashed rgba(255,255,255,0.3);
+            animation: rotate 20s linear infinite;
+        }
+
+        .hero-circle span {
+            font-size: 4rem;
+            animation: counterRotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes counterRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+
+        /* Секция о фестивале */
+        .section {
+            padding: 5rem 2rem;
+        }
+
+        .section-light {
+            background: var(--light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .about-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .about-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .about-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Компетенции */
+        .competencies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .competence-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .competence-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .competence-image {
+            height: 150px;
+            background: var(--gradient-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+
+
+        .competence-icon {
+            font-size: 4rem;
+        }
+
+        .competence-content {
+            padding: 2rem 1.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .competence-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .competence-content p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .competence-tag {
+            background: var(--light);
+            color: var(--primary);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* Расписание */
+        .schedule {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .schedule .section-title h2 {
+            color: white;
+        }
+
+        .schedule .section-title p {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 3rem auto 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .timeline-time {
+            min-width: 120px;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .timeline-content h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            opacity: 0.9;
+        }
+
+        /* Партнеры */
+        .partners-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .partner-item {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Контакты */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Карта */
+        .map {
+            height: 400px;
+            background: #e0e0e0;
+            position: relative;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ccc 25%, #ddd 25%, #ddd 50%, #ccc 50%, #ccc 75%, #ddd 75%);
+            background-size: 40px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        /* Подвал */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #999;
+        }
+
+        /* Модальное окно компетенции */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 20px;
+            overflow: hidden;
+            animation: modalSlide 0.3s;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            background: var(--gradient);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .modal-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-info {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-info h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-close {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .modal-close button {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .timeline-item {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <div class=""></div>
+                <div class="logo-text">
+                    ТСПК ФЕСТ
+                    <br><small></small>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#about">О фестивале</a>
+                <a href="#competencies">Компетенции</a>
+                <a href="#schedule">Расписание</a>
+                <a href="#contacts">Контакты</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero секция -->
+    <section class="hero">
+        <div class="hero-content">
+            <div>
+                <h1>Знакомство с профессией</h1>
+                <p>Фестиваль для школьников. Попробуй себя в разных профессиях и найди своё призвание!</p>
+                <div class="hero-buttons">
+                    <a href="#competencies" class="btn btn-primary">Выбрать компетенцию</a>
+                    <a href="#schedule" class="btn btn-outline">Расписание</a>
+                </div>
+            </div>
+            <div class="">
+                <div class="">
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О фестивале -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>О фестивале</h2>
+                <p>Ежегодное событие, где школьники могут познакомиться с разными профессиями</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class=""></div>
+                    <h3>Даты проведения</h3>
+                    <p>15-17 апреля 2026 года<br>С 10:00 до 16:00</p>
+                </div>
+                <div class="about-card">
+                    <div class=""></div>
+                    <h3>Место проведения</h3>
+                    <p>Тольяттинский социально-педагогический колледж<br>ул. Мурысива, 84</p>
+                </div>
+                <div class="about-card">
+                    <div class=""></div>
+                    <h3>Участники</h3>
+                    <p>Школьники 7-11 классов<br>из школ г. Тольятти</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Компетенции -->
+    <section class="section section-light" id="competencies">
+        <div class="container">
+            <div class="section-title">
+                <h2>Компетенции фестиваля</h2>
+                <p>Выбери направление, которое тебе интересно</p>
+            </div>
+
+            <div class="competencies-grid" id="competenciesGrid">
+                <!-- Карточки будут добавлены через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Расписание -->
+    <section class="section schedule" id="schedule">
+        <div class="container">
+            <div class="section-title">
+                <h2>Расписание фестиваля</h2>
+                <p>Три дня погружения в мир профессий</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">15 апреля<br>10:00-16:00</div>
+                    <div class="timeline-content">
+                        <h3>День 1: Мастер-классы</h3>
+                        <p>Знакомство с компетенциями. Мастер-классы от преподавателей и студентов колледжа.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">16 апреля<br>10:00-16:00</div>
+                    <div class="timeline-content">
+                        <h3>День 2: Профессиональные пробы</h3>
+                        <p>Попробуй себя в роли дизайнера, программиста и других профессиях.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">17 апреля<br>11:00-14:00</div>
+                    <div class="timeline-content">
+                        <h3>День 3: Конкурс и Награждение</h3>
+                        <p>Соревнования по компетенциям и торжественное закрытие фестиваля.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Партнеры -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наши партнеры</h2>
+                <p>Вместе мы делаем мир доступнее</p>
+            </div>
+
+            <div class="partners-grid">
+                <div class="partner-item">МБУ "Школа №1"</div>
+                <div class="partner-item">МБУ"Школа №20"</div>
+                <div class="partner-item">Центр "Семья"</div>
+                <div class="partner-item">Департамент образования</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section section-light" id="contacts">
+        <div class="container">
+            <div class="section-title">
+                <h2>Контакты</h2>
+                <p>Свяжитесь с нами для участия или по вопросам</p>
+            </div>
+
+            <div class="contacts-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>Адрес:</strong><br>
+                            г. Тольятти, ул. Мурысива, 84
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <strong>Телефон:</strong><br>
+                            +7 (8482) 123-456
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <strong>Email:</strong><br>
+                            festival@tspk.ru
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">👤</div>
+                        <div>
+                            <strong>Организатор:</strong><br>
+                            Иванова Мария Петровна
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Заявка на участие</h3>
+                    <form id="participantForm" onsubmit="event.preventDefault(); submitForm();">
+                        <div class="form-group">
+                            <input type="text" placeholder="Ваше имя" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Школа-интернат" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Телефон" required>
+                        </div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="">Выберите компетенцию</option>
+                                <option value="1">Дошкольное образования</option>
+                                <option value="2">Дизайн</option>
+                                <option value="3">Программирование</option>
+                                <option value="4">Начальные классы</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Комментарий"></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Карта -->
+    <div class="map">
+        <div class="map-placeholder">
+            <div style="text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 1rem;">🗺️</div>
+                <div>Здесь будет карта с отметкой ТСПК</div>
+                <div style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">г. Тольятти, ул. Мурысива, 84</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>О фестивале</h4>
+                <ul>
+                    <li><a href="#about">Цели и задачи</a></li>
+                    <li><a href="#competencies">Компетенции</a></li>
+                    <li><a href="#schedule">Расписание</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Участникам</h4>
+                <ul>
+                    <li><a href="#">Как участвовать</a></li>
+                    <li><a href="#">Документы</a></li>
+                    <li><a href="#">Часто задаваемые вопросы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Партнерам</h4>
+                <ul>
+                    <li><a href="#">Стать партнером</a></li>
+                    <li><a href="#">Волонтерство</a></li>
+                    <li><a href="#">Спонсорство</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="tel:+78482123456">+7 (8482) 123-456</a></li>
+                    <li><a href="mailto:festival@tspk.ru">festival@tspk.ru</a></li>
+                    <li>Тольятти, Мурысива, 84</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Тольяттинский социально-педагогический колледж.<br>Фестиваль "ТСПК ФЕСТ" для школьников.</p>
+        </div>
+    </footer>
+
+    <!-- Модальное окно компетенции -->
+    <div class="modal" id="competenceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Название компетенции</h2>
+                <p id="modalTime">Время проведения</p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-info">
+                    <h4>О компетенции</h4>
+                    <p id="modalDesc">Описание компетенции</p>
+                </div>
+                <div class="modal-info">
+                    <h4>Что будем делать</h4>
+                    <p id="modalActivity">Чем будем заниматься</p>
+                </div>
+                <div class="modal-info">
+                    <h4>Преподаватель</h4>
+                    <p id="modalTeacher">ФИО преподавателя</p>
+                </div>
+                <div class="modal-info">
+                    <h4>Место проведения</h4>
+                    <p id="modalPlace">Аудитория</p>
+                </div>
+                <div class="modal-close">
+                    <button onclick="closeModal()">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Данные компетенций
+        const competencies = [
+            {
+                id: 1,
+                name: "Дошкольное образование",
+                image: "i",
+                desc: "Познакомься с миром дошкольного образования.",
+                fullDesc: "Познакомься с миром дошкольного образования. Узнай, как работать с детьми, организовывать игры и развивающие занятия, создавать комфортную и доброжелательную атмосферу для малышей.",
+                activity: "Будем учиться проводить игровые занятия, делать поделки вместе с детьми, организовывать утренники и развивающие активности. Узнаем секреты опытных воспитателей.",
+                teacher: "Смирнова Елена Викторовна, воспитатель высшей категории, педагог-психолог",
+                place: "Лаборатория дошкольного образования, каб. 112",
+                time: "15-17 апреля, 11:00-14:00",
+                tags: ["", "", " "],
+                maxParticipants: 0
+            },
+            {
+                id: 2,
+                name: "Дизайн",
+                image: "imges/картинка 1.jpg",
+                desc: "Создаем красивые вещи своими руками",
+                fullDesc: "Погрузись в мир дизайна. Узнай, как создаются логотипы, открытки и другие творческие проекты.",
+                activity: "Будем рисовать, работать с цветом, создавать макеты открыток и плакатов.",
+                teacher: "Сидорова Анна Сергеевна, дизайнер-иллюстратор",
+                place: "Дизайн-студия, каб. 108",
+                time: "15-17 апреля, 10:00-13:00",
+                tags: ["рисование", "творчество", "компьютер"],
+                maxParticipants: 0
+            },
+            {
+                id: 3,
+                name: "Программирование",
+                image: "imges/картинка 1.jpg",
+                desc: "Создаем игры и сайты",
+                fullDesc: "Первый шаг в мир IT. Узнай, как работают компьютерные программы и создай свою первую игру.",
+                activity: "Будем программировать на Scratch, создадим простую игру и анимацию.",
+                teacher: "Козлов Дмитрий Андреевич, разработчик ПО",
+                place: "Компьютерный класс, каб. 310",
+                time: "15-17 апреля, 12:00-15:00",
+                tags: ["логика", "компьютер", "игры"],
+                maxParticipants: 0
+            },
+            {
+                id: 4,
+                name: "Начальнные классы",
+                image: "imges/картинка 1.jpg",
+                desc: "Познакомься с профессией учителя начальных классов.",
+                fullDesc: "Познакомься с профессией учителя начальных классов. Узнай, как интересно и понятно объяснять материал, организовывать уроки и находить подход к каждому ученику.",
+                activity: "Будем пробовать себя в роли учителя: проводить фрагменты уроков, придумывать игровые задания, работать с интерактивной доской и учиться объяснять сложные вещи простыми словами.",
+                teacher: "Иванова Наталья Сергеевна, учитель высшей категории, почётный работник образования",
+                place: "каб. 305",
+                time: "15-17 апреля, 10:00-14:00",
+                tags: ["", "", ""],
+                maxParticipants: 0
+            },
+        ];
+
+        // Показать компетенции
+        function showCompetencies() {
+            const grid = document.getElementById('competenciesGrid');
+            grid.innerHTML = '';
+
+            competencies.forEach(comp => {
+                const card = document.createElement('div');
+                card.className = 'competence-card';
+                card.onclick = () => showCompetenceModal(comp.id);
+
+                card.innerHTML = `
+                    <div class="competence-image">
+                        <div class="competence-icon">${comp.icon}</div>
+                    </div>
+                    <div class="competence-content">
+                        <h3>${comp.name}</h3>
+                        <p>${comp.desc}</p>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin: 1rem 0;">
+                            ${comp.tags.map(tag => `<span class="competence-tag">${tag}</span>`).join('')}
+                        </div>
+                        <div style="color: var(--accent); font-weight: 600;">👥 ${comp.maxParticipants} мест</div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Показать модальное окно с деталями компетенции
+        function showCompetenceModal(id) {
+            const comp = competencies.find(c => c.id === id);
+            if (!comp) return;
+
+            document.getElementById('modalTitle').textContent = comp.name;
+            document.getElementById('modalTime').textContent = comp.time;
+            document.getElementById('modalDesc').textContent = comp.fullDesc;
+            document.getElementById('modalActivity').textContent = comp.activity;
+            document.getElementById('modalTeacher').textContent = comp.teacher;
+            document.getElementById('modalPlace').textContent = comp.place;
+
+            document.getElementById('competenceModal').classList.add('active');
+        }
+
+        // Закрыть модальное окно
+        function closeModal() {
+            document.getElementById('competenceModal').classList.remove('active');
+        }
+
+        // Отправка формы
+        function submitForm() {
+            alert('Спасибо за заявку! Мы свяжемся с вами в ближайшее время.');
+            document.getElementById('participantForm').reset();
+        }
+
+        // Закрытие модалки по клику вне окна
+        window.onclick = function(event) {
+            const modal = document.getElementById('competenceModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+
+        // Плавный скролл к якорям
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Показать компетенции при загрузке
+        showCompetencies();
+    </script>
+</body>
+</html>
